@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph" app:startDestination="@id/dashboardFragment">
+
+    <fragment android:id="@+id/dashboardFragment" android:name="com.assignmate.app.ui.dashboard.DashboardFragment"
+        android:label="Dashboard" tools:layout="@layout/fragment_dashboard">
+        <argument android:name="courseId" app:argType="long" android:defaultValue="-1L" />
+        <action android:id="@+id/action_dashboardFragment_to_addAssignmentFragment"
+            app:destination="@id/addAssignmentFragment" />
+        <action android:id="@+id/action_dashboardTo_detail"
+            app:destination="@id/detailFragment">
+            <argument android:name="assignmentId" app:argType="long" />
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/coursesFragment" android:name="com.assignmate.app.ui.courses.CoursesFragment"
+        android:label="Courses" tools:layout="@layout/fragment_courses">
+        <action android:id="@+id/action_coursesTo_dashboardFiltered"
+            app:destination="@id/dashboardFragment">
+            <argument android:name="courseId" app:argType="long" />
+        </action>
+    </fragment>
+
+    <fragment android:id="@+id/completedFragment" android:name="com.assignmate.app.ui.completed.CompletedFragment"
+        android:label="Completed" tools:layout="@layout/fragment_completed" />
+
+    <fragment android:id="@+id/addAssignmentFragment" android:name="com.assignmate.app.ui.addassignment.AddAssignmentFragment"
+        android:label="Add Assignment" tools:layout="@layout/fragment_add_assignment">
+        <argument android:name="assignmentId" app:argType="long" android:defaultValue="-1L" />
+    </fragment>
+
+    <fragment android:id="@+id/detailFragment" android:name="com.assignmate.app.ui.detail.DetailFragment"
+        android:label="Details" tools:layout="@layout/fragment_detail">
+        <argument android:name="assignmentId" app:argType="long" />
+        <action android:id="@+id/action_detailTo_addAssignment"
+            app:destination="@id/addAssignmentFragment" />
+    </fragment>
+</navigation>
